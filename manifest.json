@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#0d1117",
   "theme_color": "#0d1117",
-  "description": "競馬ゲーム『UmaGame』",
+  "description": "出馬表と過去のレース結果を見て馬券を買い、レースの結果で所持金を増やしていく競馬ゲーム。",
   "orientation": "portrait",
   "icons": [
     {
