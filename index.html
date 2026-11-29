@@ -229,6 +229,7 @@
         </div>
     </div>
 
+    <script src="version-history.js?v=1.19"></script>
     <script>
         // --- Horse Database ---
         // color = 勝負服の色、coat = 毛色、mane = たてがみ・しっぽの色（馬ごとに固定）
@@ -287,7 +288,7 @@
 
         // --- Version ---
         // 更新を出すときはここを上げる（Service Worker のキャッシュもこの番号で更新される）
-        const APP_VERSION = '1.10.3';
+        const APP_VERSION = '1.19'; // version.json と同じ値にする
 
         // --- Application State ---
         let state = {
@@ -357,6 +358,7 @@
                 if (state.currentRace && state.currentRace.entries) renderPaddock();
             });
             document.getElementById('version-display').textContent = `UmaGame v${APP_VERSION}`;
+            VersionHistory.attach(document.getElementById('version-display'), 'version.json');
             loadGame();
             updateUI();
             spawnDirtLoop();

@@ -6,6 +6,8 @@ const ASSETS = [
   './index.html',
   './style.css',
   './manifest.json',
+  './version.json',
+  './version-history.js',
   './assets/icon.jpeg',
   './assets/stable.png',
   './assets/horse.png'
@@ -19,10 +21,11 @@ self.addEventListener('install', (event) => {
 });
 
 // 古いキャッシュを削除
+// 同じドメイン（arata-a3.github.io）のほかのアプリや PPP と保存場所を共有しているので、自分の名前で始まる古い保存だけを消す
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('umagame-') && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
